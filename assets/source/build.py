@@ -123,12 +123,12 @@ def T(x, y, text, key, size, fill, ls=0, anchor=None, extra=""):
             f"{html.escape(text, quote=False)}</text>")
 
 
-CSS_MOTION = (".pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-out infinite}"
-              "@keyframes pulse{0%{transform:scale(1);opacity:.55}80%,100%{transform:scale(2.8);opacity:0}}"
-              "@media (prefers-reduced-motion:reduce){*{animation:none!important}}")
+CSS_PULSE = (".pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-out infinite}"
+             "@keyframes pulse{0%{transform:scale(1);opacity:.55}80%,100%{transform:scale(2.8);opacity:0}}")
+CSS_STILL = "@media (prefers-reduced-motion:reduce){*{animation:none!important}%s}"
 
 
-def doc(w, h, title, desc, body, defs=""):
+def doc(w, h, title, desc, body, defs="", css_extra="", still=""):
     used = {}
     for m in re.finditer(r'<text\b[^>]*class="(\w)"[^>]*>(.*?)</text>', body, re.S):
         used.setdefault(m.group(1), set()).update(html.unescape(m.group(2)))
@@ -137,7 +137,10 @@ def doc(w, h, title, desc, body, defs=""):
         _, fam, wt, style, fb = FONTS[k]
         css += f".{k}{{font-family:'{fam}',{FALLBACK[fb]};font-weight:{wt};font-style:{style}}}"
     if "pulse" in body:
-        css += CSS_MOTION
+        css += CSS_PULSE
+    css += css_extra
+    if "animation" in css:
+        css += CSS_STILL % still
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
             f'fill="none" role="img" aria-labelledby="t d">\n'
             f'<title id="t">{html.escape(title)}</title><desc id="d">{html.escape(desc)}</desc>\n'
@@ -162,8 +165,8 @@ def chip(x, y, text, bg, fg, size=16, h=36, padx=16, dot=None, key="m"):
 
 
 @lru_cache(None)
-def img_b64(stem, w, h):
-    """Project art cropped to w:h (cover) and stored at up to 1.5x for sharpness."""
+def img_b64(stem, w, h, focus=0.5):
+    """Project art cropped to w:h (cover, `focus` 0=top..1=bottom) and stored at up to 1.5x for sharpness."""
     im = Image.open(os.path.join(ART, f"{stem}-banner.webp")).convert("RGB")
     r = w / h
     if im.width / im.height > r:
@@ -171,7 +174,8 @@ def img_b64(stem, w, h):
         im = im.crop(((im.width - nw) // 2, 0, (im.width - nw) // 2 + nw, im.height))
     else:
         nh = round(im.width / r)
-        im = im.crop((0, (im.height - nh) // 2, im.width, (im.height - nh) // 2 + nh))
+        top = round((im.height - nh) * focus)
+        im = im.crop((0, top, im.width, top + nh))
     scale = min(1.5, im.width / w)
     im = im.resize((round(w * scale), round(h * scale)), Image.LANCZOS)
     buf = io.BytesIO()
@@ -206,6 +210,19 @@ def icon(kind, color, sw=2):
         "globe": f'<circle cx="0" cy="0" r="9" {st}/><path d="M-9,0 H9 M0,-9 C-5,-4 -5,4 0,9 M0,-9 C5,-4 5,4 0,9" {st}/>',
         "person": f'<circle cx="0" cy="-4" r="4" {st}/><path d="M-8,9 C-7,3 7,3 8,9" {st}/>',
         "mail": f'<rect x="-10" y="-7" width="20" height="14" rx="3" {st}/><path d="M-9,-5 L0,2 L9,-5" {st}/>',
+        "pad": f'<rect x="-12" y="-7" width="24" height="14" rx="7" {st}/><path d="M-7,0 H-2 M-4.5,-2.5 V2.5" {st}/>'
+               f'<circle cx="4" cy="-1" r="1.3" fill="{color}"/><circle cx="7" cy="2" r="1.3" fill="{color}"/>',
+        "flower": "".join(f'<circle cx="{5 * dx:.1f}" cy="{5 * dy:.1f}" r="3.6" {st}/>' for dx, dy in
+                          ((0, -1), (.95, -.31), (.59, .81), (-.59, .81), (-.95, -.31))) + f'<circle r="1.8" fill="{color}"/>',
+        "flag": f'<path d="M-8,11 V-10" {st}/><path d="M-8,-9 C-3,-12 2,-6 9,-9 V1 C2,4 -3,-2 -8,1" {st}/>',
+        "castle": f'<path d="M-10,10 V-5 H-6 V-9 H-2 V-5 H2 V-9 H6 V-5 H10 V10 Z" {st}/><path d="M-3,10 V5 A3,3 0 0 1 3,5 V10" {st}/>',
+        "book": f'<path d="M0,-6 C-4,-9 -8,-9 -11,-8 V8 C-8,7 -4,7 0,10 C4,7 8,7 11,8 V-8 C8,-9 4,-9 0,-6 Z M0,-6 V10" {st}/>',
+        "crown": f'<path d="M-10,7 L-11,-6 L-5,0 L0,-9 L5,0 L11,-6 L10,7 Z" {st}/>',
+        "scale": f'<path d="M0,-10 V9 M-6,9 H6 M-10,-6 H10 M-10,-6 L-13,2 M-10,-6 L-7,2 M10,-6 L7,2 M10,-6 L13,2" {st}/>'
+                 f'<path d="M-14,2 C-13,5 -7,5 -6,2 Z M6,2 C7,5 13,5 14,2 Z" {st}/>',
+        "kettle": f'<path d="M-9,10 L-7,-2 H7 L9,10 Z" {st}/><path d="M-4,-2 C-4,-9 4,-9 4,-2" {st}/>',
+        "plane": f'<path d="M-11,-1 L11,-9 L4,10 L0,2 Z M0,2 L11,-9" {st}/>',
+        "mask": f'<path d="M-9,-8 H9 V0 C9,6 4,10 0,10 C-4,10 -9,6 -9,0 Z" {st}/><path d="M-5,-3 H-2 M2,-3 H5 M-4,4 C-2,6 2,6 4,4" {st}/>',
     }[kind]
 
 
@@ -221,7 +238,8 @@ HERO = dict(
     intro="I design learning games and 3D storybooks for school classrooms, "
           "then build them myself in HTML, CSS and JavaScript.",
     meta=[("pin", "Delhi, India"), ("cap", "BA English, Delhi University")],
-    featured=("crown-quest", "Featured · Zippy's Crown Quest"),
+    featured=[("crown-quest", "Zippy's Crown Quest", .5), ("uttarakhand-riders", "Uttarakhand Riders", 0),
+              ("power-up-bots", "Power Up, Bots!", .5), ("fish-rescue", "The Great Fish Rescue", .05)],  # (art, title, crop focus)
     stats=[("17", "live builds", "games and 3D storybooks", "orange"),
            ("2+", "years in design", "from graphics to UI/UX", "blue")],
     toolkit=["HTML", "CSS", "JavaScript", "Three.js", "GSAP", "Canvas", "SVG", "CSS 3D", "Web Audio", "PWA"],
@@ -255,20 +273,38 @@ def hero(c):
         out.append(T(mx + 26, 376, text, "m", 16, c["faint"]))
         mx += 26 + W("m", text, 16) + 30
 
-    # featured project
-    stem, label = h["featured"]
-    d, b = picture(X[2], 0, 2 * col + g, 200, 22, stem, "feat", c["ink"])
-    defs.append(d)
-    out.append(b)
-    lw = W("m", label, 15) + 32
-    out.append(f'<rect x="{X[2] + 16}" y="{200 - 16 - 34}" width="{f1(lw)}" height="34" rx="17" fill="#FFFFFF" fill-opacity=".94"/>')
-    out.append(T(X[2] + 32, 200 - 16 - 12, label, "m", 15, "#17181C"))
+    # featured projects: a slow crossfade through real title screens
+    fw, n, slot = 2 * col + g, len(h["featured"]), 4
+    defs.append(f'<clipPath id="feat"><rect x="{f1(X[2])}" y="0" width="{f1(fw)}" height="200" rx="22"/></clipPath>')
+    show = 100 / n
+    css = (f".sl{{animation:sl {n * slot}s ease-in-out infinite}}"
+           f"@keyframes sl{{0%,{show - 1:.1f}%{{opacity:1}}{show + 2:.1f}%,97%{{opacity:0}}100%{{opacity:1}}}}")
+    still = ".sl{opacity:0}.s0{opacity:1}"
+    slides, marks = [], []
+    for i, (stem, title, focus) in enumerate(h["featured"]):
+        delay = 0 if i == 0 else -(n - i) * slot
+        label = f"Featured \u00b7 {title}"
+        lw = W("m", label, 15) + 32
+        slides.append(
+            f'<g class="sl s{i}" style="animation-delay:{delay}s">'
+            f'<image href="data:image/webp;base64,{img_b64(stem, round(fw), 200, focus)}" x="{f1(X[2])}" y="0" width="{f1(fw)}" '
+            f'height="200" preserveAspectRatio="xMidYMid slice" clip-path="url(#feat)"/>'
+            f'<rect x="{f1(X[2] + 16)}" y="150" width="{f1(lw)}" height="34" rx="17" fill="#FFFFFF" fill-opacity=".94"/>'
+            + T(X[2] + 32, 172, label, "m", 15, "#17181C") + "</g>")
+        dx = X[2] + fw - 24 - (n - 1 - i) * 16
+        marks.append(f'<circle cx="{f1(dx)}" cy="167" r="4" fill="#FFFFFF" fill-opacity=".45"/>'
+                     f'<circle cx="{f1(dx)}" cy="167" r="4" fill="#FFFFFF" class="sl s{i}" style="animation-delay:{delay}s"/>')
+    out.extend(reversed(slides))  # first slide on top when motion is off
+    out.extend(marks)
+    out.append(f'<rect x="{f1(X[2] + .5)}" y=".5" width="{f1(fw - 1)}" height="199" rx="21.5" stroke="{c["ink"]}" stroke-opacity=".14"/>')
 
     # stat tiles
     for i, (big, label, sub, acc) in enumerate(h["stats"]):
         x, y = X[2 + i], 216
         soft, strong = A[acc]
         out.append(tile(x, y, col, 200, soft, None))
+        out.append(f'<circle cx="{f1(x + col - 46)}" cy="{y + 46}" r="24" fill="{c["tile"]}" fill-opacity=".7"/>')
+        out.append(at(x + col - 46, y + 46, icon(("pad", "pen")[i], strong, 2)))
         out.append(T(x + 30, y + 98, big, "b", 76, strong, ls=-2))
         out.append(T(x + 32, y + 142, label, "b", 22, c["ink"]))
         fits("r", sub, 17, col - 60, 0, "stat tile")
@@ -297,10 +333,18 @@ def hero(c):
     out.append(tile(x, y, col, 152, soft, None))
     out.append(T(x + 26, y + 40, h["motif"], "b", 17, strong))
     a0, c0, c1, a1 = (x + 38, y + 116), (x + 92, y + 60), (x + 172, y + 130), (x + 250, y + 76)
-    out.append(f'<path d="M{a0[0]},{a0[1]} L{c0[0]},{c0[1]} M{a1[0]},{a1[1]} L{c1[0]},{c1[1]}" stroke="{strong}" stroke-opacity=".45" stroke-width="1.5"/>')
-    out.append(f'<path d="M{a0[0]},{a0[1]} C{c0[0]},{c0[1]} {c1[0]},{c1[1]} {a1[0]},{a1[1]}" stroke="{strong}" stroke-width="3" stroke-linecap="round"/>')
-    for px, py in (c0, c1):
-        out.append(f'<circle cx="{px}" cy="{py}" r="4.5" fill="{soft}" stroke="{strong}" stroke-width="1.5"/>')
+    out.append(f'<g class="hd"><path d="M{f1(a0[0])},{a0[1]} L{f1(c0[0])},{c0[1]} M{f1(a1[0])},{a1[1]} L{f1(c1[0])},{c1[1]}" '
+               f'stroke="{strong}" stroke-opacity=".45" stroke-width="1.5"/>'
+               + "".join(f'<circle cx="{f1(px)}" cy="{py}" r="4.5" fill="{soft}" stroke="{strong}" stroke-width="1.5"/>' for px, py in (c0, c1))
+               + "</g>")
+    out.append(f'<path d="M{f1(a0[0])},{a0[1]} C{f1(c0[0])},{c0[1]} {f1(c1[0])},{c1[1]} {f1(a1[0])},{a1[1]}" pathLength="1" '
+               f'class="draw" stroke="{strong}" stroke-width="3" stroke-linecap="round"/>')
+    css += (".draw{stroke-dasharray:1 2;stroke-dashoffset:0;animation:draw 8s ease-in-out infinite}"
+            "@keyframes draw{0%,45%{stroke-dashoffset:0;opacity:1}52%{stroke-dashoffset:0;opacity:0}"
+            "53%,58%{stroke-dashoffset:1;opacity:1}90%,100%{stroke-dashoffset:0;opacity:1}}"
+            ".hd{animation:hd 8s ease-in-out infinite}"
+            "@keyframes hd{0%,45%{opacity:1}52%,88%{opacity:0}97%,100%{opacity:1}}")
+    still += ".draw{stroke-dashoffset:0}"  # fully drawn when motion is off
     for px, py in (a0, a1):
         out.append(f'<rect x="{px - 6}" y="{py - 6}" width="12" height="12" rx="2" fill="{c["tile"]}" stroke="{strong}" stroke-width="2"/>')
 
@@ -308,7 +352,7 @@ def hero(c):
             f'{" · ".join(t for _, t in h["meta"])}. '
             + " ".join(f"{b_} {l_}." for b_, l_, _, _ in h["stats"])
             + f' Toolkit: {", ".join(h["toolkit"])}.')
-    return doc(WD, HT, h["name"], desc, "\n".join(out), "".join(defs))
+    return doc(WD, HT, h["name"], desc, "\n".join(out), "".join(defs), css, still)
 
 
 # ================================================================ sections
@@ -399,6 +443,66 @@ def card(c, p):
     return doc(WD, HT, p["title"], alt, "\n".join(out), d)
 
 
+# ========================================================== more projects
+MORE = [
+    dict(slug="royal-bloom-fest", title="The Royal Bloom Fest", kind="3D storybook", icon="flower", acc="pink",
+         desc="A palace festival story with a heavier-or-lighter weighing game.",
+         live="https://bloom-fest-tawny.vercel.app", repo="bloom-fest-"),
+    dict(slug="saving-the-parade", title="Saving the Parade", kind="3D storybook", icon="flag", acc="orange",
+         desc="A story with an equal-parts game bound in after page three.",
+         live="https://saving-the-parade.vercel.app", repo="saving-the-parade"),
+    dict(slug="palace-turns-25", title="The Palace Turns 25", kind="Video storybook", icon="castle", acc="violet",
+         desc="Six story clips, then a party page full of tappable hotspots.",
+         live="https://palace-turn-24.vercel.app", repo="palace-turn-24"),
+    dict(slug="kabir-and-gogo", title="Kabir & Gogo", kind="Flipbook", icon="book", acc="blue",
+         desc="A hardcover flipbook with peel-over video pages.",
+         live="https://kabir-and-gogo.vercel.app", repo="kabir-and-gogo"),
+    dict(slug="kabir-lost-princess", title="Kabir and the Lost Princess", kind="3D video storybook", icon="crown", acc="green",
+         desc="A 3D video storybook built on the same flipbook engine.",
+         live="https://the-kabir-and-lost-princess.vercel.app", repo="the-kabir-and-lost-princess"),
+    dict(slug="heavy-and-light", title="Heavy and Light", kind="Mini game", icon="kettle", acc="orange",
+         desc="Eight rounds on a working balance scale, up to dog vs elephant.",
+         live="https://heavy-and-light-game.vercel.app", repo="heavy-and-light-game-"),
+    dict(slug="coordinate-geometry", title="Co-ordinate Geometry", kind="Mini game", icon="plane", acc="blue",
+         desc="Fly aircraft across an ocean chart, then name the axes and quadrants.",
+         live="https://co-ordinate-geometry.vercel.app", repo="Co-Ordinate-Geometry"),
+    dict(slug="fancy-dress", title="The Fancy Dress Competition", kind="Storybook", icon="mask", acc="pink",
+         desc="A story with two games inside: Heavy & Light and How Many Blocks?",
+         live=None, repo="fancy-dress-1-new-"),
+    dict(slug="fancy-dress-2", title="Fancy Dress 2: Balancing Act", kind="Learning game", icon="scale", acc="violet",
+         desc="A Unity learning game rebuilt in plain HTML and JavaScript.",
+         live=None, repo="fancy-dress-2"),
+]
+
+
+def mini(c, m):
+    WD, HT = 400, 236
+    soft, strong = c["acc"][m["acc"]]
+    out = [tile(0, 0, WD, HT, c["tile"], c["line"], 22),
+           f'<circle cx="50" cy="52" r="28" fill="{soft}"/>', at(50, 52, icon(m["icon"], strong, 2.2)),
+           T(92, 58, m["kind"], "m", 16, strong)]
+    fits("b", m["title"], 24, WD - 48, -0.4, "more-project title")
+    out.append(T(24, 126, m["title"], "b", 24, c["ink"], ls=-0.4))
+    for k, ln in enumerate(wrap("r", m["desc"], 18, WD - 48, 2, f"more-project {m['slug']}")):
+        out.append(T(24, 160 + k * 26, ln, "r", 18, c["muted"]))
+    out.append(T(WD - 24, 214, "Play \u2197" if m["live"] else "Source \u2197", "b", 17, strong, anchor="end"))
+    return doc(WD, HT, m["title"], f'{m["title"]}, {m["kind"].lower()}. {m["desc"]}', "\n".join(out))
+
+
+FOOTER = dict(left="Thanks for stopping by.", right="Designed and built by Aniket Chauhan \u00b7 Delhi, 2026")
+
+
+def footer(c):
+    WD, HT = 1200, 112
+    out = [f'<path d="M0,2 H{WD}" stroke="{c["line"]}" stroke-width="2"/>',
+           T(0, 72, FOOTER["left"], "s", 38, c["ink"])]
+    x = W("s", FOOTER["left"], 38) + 22
+    for i, k in enumerate(("orange", "blue", "green", "violet", "pink")):
+        out.append(f'<circle cx="{f1(x + i * 16)}" cy="60" r="5" fill="{c["acc"][k][1]}"/>')
+    out.append(T(WD, 70, FOOTER["right"], "r", 18, c["muted"], anchor="end"))
+    return doc(WD, HT, "Footer", f'{FOOTER["left"]} {FOOTER["right"]}', "\n".join(out))
+
+
 # ============================================================= experience
 EXPERIENCE = [  # dates, role, place, accent, badge
     ("2023 – 2026", "BA English Language & Literature", "Delhi University", "green", "Education"),
@@ -482,10 +586,10 @@ def contact(c):
     defs = f'<clipPath id="cc"><rect x="1" y="1" width="{WD - 2}" height="{HT - 2}" rx="24"/></clipPath>'
     out = [tile(0, 0, WD, HT, c["tile"], None, 24),
            '<g clip-path="url(#cc)">'
-           f'<circle cx="1090" cy="40" r="150" fill="{A["orange"][0]}"/>'
-           f'<circle cx="1170" cy="230" r="120" fill="{A["blue"][0]}"/>'
-           f'<circle cx="960" cy="250" r="96" fill="{A["violet"][0]}"/>'
-           f'<circle cx="1010" cy="118" r="54" fill="{A["green"][0]}"/>'
+           f'<circle cx="1090" cy="40" r="150" fill="{A["orange"][0]}" class="dr" style="animation-duration:11s"/>'
+           f'<circle cx="1170" cy="230" r="120" fill="{A["blue"][0]}" class="dr" style="animation-duration:9s;animation-delay:-3s"/>'
+           f'<circle cx="960" cy="250" r="96" fill="{A["violet"][0]}" class="dr" style="animation-duration:13s;animation-delay:-6s"/>'
+           f'<circle cx="1010" cy="118" r="54" fill="{A["green"][0]}" class="dr" style="animation-duration:8s;animation-delay:-2s"/>'
            "</g>",
            tile(0, 0, WD, HT, "none", c["line"], 24)]
     out.append(T(52, 66, k["eyebrow"], "m", 15, A["pink"][1], ls=2))
@@ -494,7 +598,8 @@ def contact(c):
     fits("s", k["line2"], 52, 780, 0, "contact")
     out.append(T(52, 182, k["line2"], "s", 52, A["orange"][1]))
     out.append(T(52, 222, k["note"], "r", 19, c["muted"]))
-    return doc(WD, HT, "Contact", f'{k["line1"]} {k["line2"]} {k["note"]}', "\n".join(out), defs)
+    css = ".dr{animation:dr 10s ease-in-out infinite alternate}@keyframes dr{from{transform:translate(0,0)}to{transform:translate(-16px,12px)}}"
+    return doc(WD, HT, "Contact", f'{k["line1"]} {k["line2"]} {k["note"]}', "\n".join(out), defs, css)
 
 
 def button(c, label, ic, primary):
@@ -522,6 +627,9 @@ def main():
         files[f"experience-{theme}.svg"] = experience(c)
         files[f"skills-{theme}.svg"] = skills(c)
         files[f"contact-{theme}.svg"] = contact(c)
+        files[f"footer-{theme}.svg"] = footer(c)
+        for m in MORE:
+            files[f"more/{m['slug']}-{theme}.svg"] = mini(c, m)
         for slug, label, ic, primary in BUTTONS:
             files[f"buttons/{slug}-{theme}.svg"] = button(c, label, ic, primary)
     import xml.dom.minidom

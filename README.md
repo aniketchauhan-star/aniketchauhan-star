@@ -23,17 +23,18 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/sections/more-dark.svg"><img src="assets/sections/more-light.svg" width="100%" alt="02 · More projects — Storybooks, flipbooks and mini games"></picture>
 
-| Project | What it is | Links |
-|:--|:--|:--|
-| 🌸 **The Royal Bloom Fest** | 3D storybook about a palace festival, with a heavier-or-lighter weighing game | [Live](https://bloom-fest-tawny.vercel.app)&nbsp;·&nbsp;[Code](https://github.com/aniketchauhan-star/bloom-fest-) |
-| 🎉 **Saving the Parade** | 3D storybook with an equal-parts game after page three | [Live](https://saving-the-parade.vercel.app)&nbsp;·&nbsp;[Code](https://github.com/aniketchauhan-star/saving-the-parade) |
-| 🏰 **The Palace Turns 25** | Six story clips, then a party page with tappable hotspots | [Live](https://palace-turn-24.vercel.app)&nbsp;·&nbsp;[Code](https://github.com/aniketchauhan-star/palace-turn-24) |
-| 📖 **Kabir & Gogo** | Hardcover flipbook with peel-over video pages | [Live](https://kabir-and-gogo.vercel.app)&nbsp;·&nbsp;[Code](https://github.com/aniketchauhan-star/kabir-and-gogo) |
-| 👑 **Kabir and the Lost Princess** | 3D video storybook on the same flipbook engine | [Live](https://the-kabir-and-lost-princess.vercel.app)&nbsp;·&nbsp;[Code](https://github.com/aniketchauhan-star/the-kabir-and-lost-princess) |
-| ⚖️ **Heavy and Light** | Eight rounds on a working balance scale, from apple vs watermelon to dog vs elephant | [Live](https://heavy-and-light-game.vercel.app)&nbsp;·&nbsp;[Code](https://github.com/aniketchauhan-star/heavy-and-light-game-) |
-| ✈️ **Co-ordinate Geometry** | Fly aircraft across an ocean chart, then name the axes, origin and quadrants | [Live](https://co-ordinate-geometry.vercel.app)&nbsp;·&nbsp;[Code](https://github.com/aniketchauhan-star/Co-Ordinate-Geometry) |
-| 🎭 **The Fancy Dress Competition** | Storybook with two games inside: Heavy & Light and How Many Blocks? | [Code](https://github.com/aniketchauhan-star/fancy-dress-1-new-) |
-| 🧮 **Fancy Dress 2: Balancing Act** | A Unity learning game rebuilt in plain HTML and JavaScript, with four weighing levels | [Code](https://github.com/aniketchauhan-star/fancy-dress-2) |
+<p align="center">
+<a href="https://bloom-fest-tawny.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/more/royal-bloom-fest-dark.svg"><img src="assets/more/royal-bloom-fest-light.svg" width="32%" alt="The Royal Bloom Fest, 3d storybook. A palace festival story with a heavier-or-lighter weighing game. Opens the live demo."></picture></a>
+<a href="https://saving-the-parade.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/more/saving-the-parade-dark.svg"><img src="assets/more/saving-the-parade-light.svg" width="32%" alt="Saving the Parade, 3d storybook. A story with an equal-parts game bound in after page three. Opens the live demo."></picture></a>
+<a href="https://palace-turn-24.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/more/palace-turns-25-dark.svg"><img src="assets/more/palace-turns-25-light.svg" width="32%" alt="The Palace Turns 25, video storybook. Six story clips, then a party page full of tappable hotspots. Opens the live demo."></picture></a>
+<a href="https://kabir-and-gogo.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/more/kabir-and-gogo-dark.svg"><img src="assets/more/kabir-and-gogo-light.svg" width="32%" alt="Kabir & Gogo, flipbook. A hardcover flipbook with peel-over video pages. Opens the live demo."></picture></a>
+<a href="https://the-kabir-and-lost-princess.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/more/kabir-lost-princess-dark.svg"><img src="assets/more/kabir-lost-princess-light.svg" width="32%" alt="Kabir and the Lost Princess, 3d video storybook. A 3D video storybook built on the same flipbook engine. Opens the live demo."></picture></a>
+<a href="https://heavy-and-light-game.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/more/heavy-and-light-dark.svg"><img src="assets/more/heavy-and-light-light.svg" width="32%" alt="Heavy and Light, mini game. Eight rounds on a working balance scale, up to dog vs elephant. Opens the live demo."></picture></a>
+<a href="https://co-ordinate-geometry.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/more/coordinate-geometry-dark.svg"><img src="assets/more/coordinate-geometry-light.svg" width="32%" alt="Co-ordinate Geometry, mini game. Fly aircraft across an ocean chart, then name the axes and quadrants. Opens the live demo."></picture></a>
+<a href="https://github.com/aniketchauhan-star/fancy-dress-1-new-"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/more/fancy-dress-dark.svg"><img src="assets/more/fancy-dress-light.svg" width="32%" alt="The Fancy Dress Competition, storybook. A story with two games inside: Heavy & Light and How Many Blocks? Opens the source code."></picture></a>
+<a href="https://github.com/aniketchauhan-star/fancy-dress-2"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/more/fancy-dress-2-dark.svg"><img src="assets/more/fancy-dress-2-light.svg" width="32%" alt="Fancy Dress 2: Balancing Act, learning game. A Unity learning game rebuilt in plain HTML and JavaScript. Opens the source code."></picture></a>
+</p>
+<p align="center"><sub>Source code: <a href="https://github.com/aniketchauhan-star/bloom-fest-">bloom-fest</a> · <a href="https://github.com/aniketchauhan-star/saving-the-parade">saving-the-parade</a> · <a href="https://github.com/aniketchauhan-star/palace-turn-24">palace-turn-24</a> · <a href="https://github.com/aniketchauhan-star/kabir-and-gogo">kabir-and-gogo</a> · <a href="https://github.com/aniketchauhan-star/the-kabir-and-lost-princess">the-kabir-and-lost-princess</a> · <a href="https://github.com/aniketchauhan-star/heavy-and-light-game-">heavy-and-light-game</a> · <a href="https://github.com/aniketchauhan-star/Co-Ordinate-Geometry">Co-Ordinate-Geometry</a></sub></p>
 
 <br>
 
@@ -58,3 +59,7 @@
 <a href="https://www.linkedin.com/in/aniket-chauhan-531b57239"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/linkedin-dark.svg"><img src="assets/buttons/linkedin-light.svg" height="52" alt="LinkedIn"></picture></a>
 <a href="mailto:aniketchauhanac2005@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/email-dark.svg"><img src="assets/buttons/email-light.svg" height="52" alt="Email me"></picture></a>
 </p>
+
+<br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg"><img src="assets/footer-light.svg" width="100%" alt="Thanks for stopping by. Designed and built by Aniket Chauhan · Delhi, 2026"></picture>
