@@ -456,7 +456,7 @@ def skills():
         ("MOD-01", "DESIGN", CYAN, "pen",
          ["UI/UX Design", "Graphic Design", "Design Thinking", "Visual Storytelling", "Brand Communication"]),
         ("MOD-02", "CODE", VIOLET, "code",
-         ["Web Development", "HTML · CSS · JavaScript", "TypeScript & React", "HTML Game Creation", "Real-time 3D on the Web"]),
+         ["HTML5 · Semantic Markup", "CSS3 · Animation · 3D", "JavaScript", "HTML Game Creation", "Real-time 3D on the Web"]),
         ("MOD-03", "AI CONTENT", MAGENTA, "spark",
          ["AI Content Design", "AI-assisted Visuals", "Social Media Creatives", "Campaign Graphics", "Content Creation"]),
         ("MOD-04", "AI & GAMES", AMBER, "pad",
@@ -490,8 +490,8 @@ def skills():
                        f'style="animation-delay:{s * 0.12 + i * 0.3:.2f}s"/>')
         out.append(T(x + mw - 22, y + mh - 30, "ONLINE", "m", 11, acc, ls=2, anchor="end"))
     # toolchain chips
-    tools = ["THREE.JS", "REACT THREE FIBER", "GSAP", "FRAMER MOTION", "LENIS", "CANVAS", "SVG", "CSS 3D",
-             "WEB AUDIO", "PWA", "PLAYWRIGHT", "VITEST", "FASTIFY", "FFMPEG", "CLAUDE CODE", "CLAUDE API", "CHATGPT"]
+    tools = ["THREE.JS", "GSAP", "LENIS", "CANVAS", "SVG", "CSS 3D",
+             "WEB AUDIO", "PWA", "CLAUDE CODE", "CLAUDE API", "CHATGPT"]
     cols = [CYAN, MAGENTA, VIOLET, AMBER, LIME]
     ty = y0 + mh + 32
     out.append(T(x0, ty + 18, "TOOLCHAIN", "o7", 15, INK, ls=3))
@@ -551,7 +551,7 @@ CARDS = [
          banner="uttarakhand-riders-banner.webp",
          sprites=[("uttarakhand-riders-sprite.webp", 384, 202, 186, 121, "fa")], streaks=True,
          desc="A 3D superbike race through the hills: from Ramnagar past Corbett and the Kosi river up to Ranikhet. Three riders, phone controls and voice chat.",
-         chips=["THREE.JS", "NODE.JS", "PWA"], live=True, url="https://bike-game-gamma.vercel.app"),
+         chips=["THREE.JS", "JAVASCRIPT", "PWA"], live=True, url="https://bike-game-gamma.vercel.app"),
     dict(slug="the-best-deal", title="THE BEST DEAL", sector="SECTOR 04 // PROFIT & DISCOUNT", acc=MAGENTA,
          banner="the-best-deal-banner.webp",
          sprites=[("the-best-deal-sprite.webp", 430, 234, 150, 93, "fa")],

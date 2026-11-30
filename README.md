@@ -21,7 +21,7 @@
 > **"I build digital experiences where design, technology and storytelling become one."**
 
 - 🎨 **Design** — UI/UX designer: user flows, interfaces, motion and visual storytelling, from first sketch to polished screen
-- 💻 **Develop** — I build what I design in HTML, CSS, JavaScript, TypeScript and React, with Three.js for real-time 3D
+- 💻 **Develop** — I build what I design in HTML, CSS and JavaScript, with Three.js for real-time 3D
 - 🛰️ **Now** — AI Content Designer at **ConveGenius.AI**, designing and coding learning games and 3D storybooks for classrooms
 - 🎮 **Shipped** — 17 live builds: maths adventures, a 3D bike race, 3D storybooks with games inside, interactive flipbooks
 - 🎓 **Studied** — BA English Language & Literature, Delhi University &nbsp;·&nbsp; 📍 Delhi, India
@@ -36,10 +36,10 @@
 
 <img src="assets/sections/03-skills.svg" width="100%" alt="03 · Skill matrix — modules installed in this unit">
 
-<img src="assets/skills.svg" width="100%" alt="Skill modules. Design: UI/UX design, graphic design, design thinking, visual storytelling, brand communication. Code: web development, HTML, CSS and JavaScript, TypeScript and React, HTML game creation, real-time 3D on the web. AI content: AI content design, AI-assisted visuals, social media creatives, campaign graphics, content creation. AI and games: AI game development, game development, learning game design, voice-over and localisation. Toolchain: Three.js, React Three Fiber, GSAP, Framer Motion, Lenis, Canvas, SVG, CSS 3D, Web Audio, PWA, Playwright, Vitest, Fastify, FFmpeg, Claude Code, Claude API, ChatGPT.">
+<img src="assets/skills.svg" width="100%" alt="Skill modules. Design: UI/UX design, graphic design, design thinking, visual storytelling, brand communication. Code: HTML5 and semantic markup, CSS3 animation and 3D, JavaScript, HTML game creation, real-time 3D on the web. AI content: AI content design, AI-assisted visuals, social media creatives, campaign graphics, content creation. AI and games: AI game development, game development, learning game design, voice-over and localisation. Toolchain: Three.js, GSAP, Lenis, Canvas, SVG, CSS 3D, Web Audio, PWA, Claude Code, Claude API, ChatGPT.">
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=html,css,js,ts,react,nextjs,threejs,tailwind,vite,nodejs,python,git,github,vercel,vscode&theme=dark&perline=15" alt="Tech stack: HTML, CSS, JavaScript, TypeScript, React, Next.js, Three.js, Tailwind CSS, Vite, Node.js, Python, Git, GitHub, Vercel, VS Code">
+  <img src="https://skillicons.dev/icons?i=html,css,js,threejs,git,github,vercel,vscode&theme=dark&perline=8" alt="Tech stack: HTML, CSS, JavaScript, Three.js, Git, GitHub, Vercel, VS Code">
 </p>
 
 <br>
