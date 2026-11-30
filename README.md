@@ -1,124 +1,115 @@
-<!--
-  NEON GRID · 2099 — GitHub profile of Aniket Chauhan
-  Every visual lives in /assets as an animated SVG (pure CSS/SMIL, no JavaScript).
-  Typefaces are embedded as renamed subsets under the SIL Open Font License 1.1.
--->
+<!-- Header and project thumbnails are built by assets/source/build.py. Everything else is plain markdown. -->
 
-<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+  <img src="assets/header-light.svg" width="100%" alt="Aniket Chauhan, UI/UX Designer and Developer. I design learning games and 3D storybooks, then build them in HTML, CSS and JavaScript. AI Content Designer at ConveGenius.AI, Delhi, India.">
+</picture>
 
-<img src="assets/hero.svg" width="100%" alt="Aniket Chauhan — UI/UX Designer and Developer, AI Content Designer at ConveGenius.AI, shown as a hologram above an animated futuristic neon city skyline with hover cars, a maglev train, a glowing lotus dome and a neon minar">
+## About
 
-<img src="assets/typing.svg" width="100%" alt="Typing terminal: designing UI/UX that makes learning click · turning maths lessons into playable worlds · crafting 3D storybooks with games inside · designing it, then building it in code · design × technology × storytelling">
+I'm a UI/UX designer who also writes the code. At ConveGenius.AI I design learning games and 3D storybooks for school classrooms, and then build them myself in HTML, CSS and JavaScript, using Three.js when a project needs real 3D.
 
-</div>
+So far that's 17 live builds: maths adventures, a 3D bike race, and storybooks with small games inside their pages. Before this role I worked as a graphic designer, and I studied English literature at Delhi University.
 
-<br>
+## Experience
 
-<img src="assets/sections/01-identity.svg" width="100%" alt="01 · Identity scan — about the human behind the hologram">
+| Role | Where | When |
+|:--|:--|:--|
+| **AI Content Designer (UI/UX)** | ConveGenius.AI, Noida | Nov 2025 – present |
+| Graphic Designer | ConveGenius.AI, Noida | May 2025 – Nov 2025 |
+| Graphic Designer | CCIE Hub, Delhi | Jun 2024 – Apr 2025 |
+| BA English Language & Literature | Delhi University | Aug 2023 – Sep 2026 |
 
-<img src="assets/identity.svg" width="100%" alt="Holographic ID card for Aniket Chauhan, UI/UX Designer and Developer, with 2+ years in design, 17 live builds and 25 design studies, beside a terminal showing whoami, current job, motto and status">
+## Selected work
 
-> **"I build digital experiences where design, technology and storytelling become one."**
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://crown-quest-ten.vercel.app"><img src="assets/work/crown-quest.webp" width="100%" alt="Zippy's Crown Quest title screen"></a>
+<br><b>Zippy's Crown Quest</b>
+<br>Class 8 linear equations as a 25-minute voiced adventure. Balance crowns against gold bars, and don't wake Grumble.
+<br><sub>JavaScript · Web Audio · PWA &nbsp;—&nbsp; <a href="https://crown-quest-ten.vercel.app">Live</a> · <a href="https://github.com/aniketchauhan-star/crown-quest">Code</a></sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://cannon-quest.vercel.app"><img src="assets/work/cannon-quest.webp" width="100%" alt="Cannon Quest title screen"></a>
+<br><b>Cannon Quest</b>
+<br>A 2D algebra game. Load operation orbs into the cannon and fire to free x from its cage, with a guided tutorial.
+<br><sub>JavaScript · GSAP · i18n &nbsp;—&nbsp; <a href="https://cannon-quest.vercel.app">Live</a> · <a href="https://github.com/aniketchauhan-star/cannon-quest">Code</a></sub>
+</td>
+</tr>
+</table>
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://bike-game-gamma.vercel.app"><img src="assets/work/uttarakhand-riders.webp" width="100%" alt="Uttarakhand Riders title screen"></a>
+<br><b>Uttarakhand Riders</b>
+<br>A 3D superbike race from Ramnagar, past Corbett and the Kosi river, up to Ranikhet. Three riders and phone controls.
+<br><sub>Three.js · JavaScript · PWA &nbsp;—&nbsp; <a href="https://bike-game-gamma.vercel.app">Live</a> · <a href="https://github.com/aniketchauhan-star/bike-game">Code</a></sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://profit-and-discount-game.vercel.app"><img src="assets/work/the-best-deal.webp" width="100%" alt="The Best Deal start screen"></a>
+<br><b>The Best Deal</b>
+<br>A voiced story game about profit and discount. Help Amit find the best deals in the mall, in six Indian languages.
+<br><sub>JavaScript · i18n · Voice-over &nbsp;—&nbsp; <a href="https://profit-and-discount-game.vercel.app">Live</a> · <a href="https://github.com/aniketchauhan-star/profit-and-discount-game">Code</a></sub>
+</td>
+</tr>
+</table>
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://distance-formula.vercel.app"><img src="assets/work/distance-formula.webp" width="100%" alt="Distance Formula title screen"></a>
+<br><b>Distance Formula</b>
+<br>A whole maths lesson as one game. Swifty the bird helps you plot points, close the right triangle and let Pythagoras finish it.
+<br><sub>JavaScript · SVG · Web Audio &nbsp;—&nbsp; <a href="https://distance-formula.vercel.app">Live</a> · <a href="https://github.com/aniketchauhan-star/distance-formula">Code</a></sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://powerupp-bots.vercel.app"><img src="assets/work/power-up-bots.webp" width="100%" alt="Power Up, Bots! book cover"></a>
+<br><b>Power Up, Bots!</b>
+<br>A 3D maths picture book that opens like a hardcover. After the story, cut energy blocks into equal halves with a laser.
+<br><sub>CSS 3D · JavaScript · Voice-over &nbsp;—&nbsp; <a href="https://powerupp-bots.vercel.app">Live</a> · <a href="https://github.com/aniketchauhan-star/powerupp-bots">Code</a></sub>
+</td>
+</tr>
+</table>
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://fishrescue.vercel.app"><img src="assets/work/fish-rescue.webp" width="100%" alt="The Great Fish Rescue book cover"></a>
+<br><b>The Great Fish Rescue</b>
+<br>A 3D storybook set in the desert, with colour-sorting and counting games bound into its pages.
+<br><sub>CSS 3D · JavaScript · Web Audio &nbsp;—&nbsp; <a href="https://fishrescue.vercel.app">Live</a> · <a href="https://github.com/aniketchauhan-star/fishrescue">Code</a></sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://byte-save.vercel.app"><img src="assets/work/byte-saves-the-day.webp" width="100%" alt="Byte Saves the Day book cover"></a>
+<br><b>Byte Saves the Day</b>
+<br>A hardcover 3D storybook with two games inside. Each one turns the page by itself when you finish.
+<br><sub>CSS 3D · JavaScript · Web Audio &nbsp;—&nbsp; <a href="https://byte-save.vercel.app">Live</a> · <a href="https://github.com/aniketchauhan-star/byte-save">Code</a></sub>
+</td>
+</tr>
+</table>
 
-- 🎨 **Design** — UI/UX designer: user flows, interfaces, motion and visual storytelling, from first sketch to polished screen
-- 💻 **Develop** — I build what I design in HTML, CSS and JavaScript, with Three.js for real-time 3D
-- 🛰️ **Now** — AI Content Designer at **ConveGenius.AI**, designing and coding learning games and 3D storybooks for classrooms
-- 🎮 **Shipped** — 17 live builds: maths adventures, a 3D bike race, 3D storybooks with games inside, interactive flipbooks
-- 🎓 **Studied** — BA English Language & Literature, Delhi University &nbsp;·&nbsp; 📍 Delhi, India
+## More projects
 
-<br>
+| Project | What it is | Links |
+|:--|:--|:--|
+| The Royal Bloom Fest | 3D storybook about a palace festival, with a heavier-or-lighter weighing game | [Live](https://bloom-fest-tawny.vercel.app)&nbsp;·&nbsp;[Code](https://github.com/aniketchauhan-star/bloom-fest-) |
+| Saving the Parade | 3D storybook with an equal-parts game after page three | [Live](https://saving-the-parade.vercel.app)&nbsp;·&nbsp;[Code](https://github.com/aniketchauhan-star/saving-the-parade) |
+| The Palace Turns 25 | Six story clips, then a party page with tappable hotspots | [Live](https://palace-turn-24.vercel.app)&nbsp;·&nbsp;[Code](https://github.com/aniketchauhan-star/palace-turn-24) |
+| Kabir & Gogo | Hardcover flipbook with peel-over video pages | [Live](https://kabir-and-gogo.vercel.app)&nbsp;·&nbsp;[Code](https://github.com/aniketchauhan-star/kabir-and-gogo) |
+| Kabir and the Lost Princess | 3D video storybook on the same flipbook engine | [Live](https://the-kabir-and-lost-princess.vercel.app)&nbsp;·&nbsp;[Code](https://github.com/aniketchauhan-star/the-kabir-and-lost-princess) |
+| Heavy and Light | Eight rounds on a working balance scale, from apple vs watermelon to dog vs elephant | [Live](https://heavy-and-light-game.vercel.app)&nbsp;·&nbsp;[Code](https://github.com/aniketchauhan-star/heavy-and-light-game-) |
+| Co-ordinate Geometry | Fly aircraft across an ocean chart, then name the axes, origin and quadrants | [Live](https://co-ordinate-geometry.vercel.app)&nbsp;·&nbsp;[Code](https://github.com/aniketchauhan-star/Co-Ordinate-Geometry) |
+| The Fancy Dress Competition | Storybook with two games inside: Heavy & Light and How Many Blocks? | [Code](https://github.com/aniketchauhan-star/fancy-dress-1-new-) |
+| Fancy Dress 2: Balancing Act | A Unity learning game rebuilt in plain HTML and JavaScript, with four weighing levels | [Code](https://github.com/aniketchauhan-star/fancy-dress-2) |
 
-<img src="assets/sections/02-career.svg" width="100%" alt="02 · Career route — experience and education on one transit map">
+## Skills
 
-<img src="assets/career.svg" width="100%" alt="Transit-map timeline. Career line: Graphic Designer, CCIE Hub, Delhi (Jun 2024 – Apr 2025); Graphic Designer, ConveGenius.AI, Noida (May 2025 – Nov 2025); AI Content Designer (UI/UX), ConveGenius.AI, Noida (Nov 2025 – present). Knowledge line: BA English Language & Literature, Delhi University (Aug 2023 – Sep 2026).">
+**Design** — UI/UX design, graphic design, design thinking, visual storytelling, brand communication<br>
+**Development** — HTML, CSS, JavaScript, Three.js, GSAP, Canvas, SVG, CSS 3D, Web Audio, PWAs<br>
+**Content** — learning game design, AI-assisted visuals, social media and campaign graphics, voice-over and localisation<br>
+**Tools** — VS Code, Git, GitHub, Vercel, Claude Code, ChatGPT
 
-<br>
+## Contact
 
-<img src="assets/sections/03-skills.svg" width="100%" alt="03 · Skill matrix — modules installed in this unit">
+If you'd like to work together or talk about a project, I'm easy to reach.
 
-<img src="assets/skills.svg" width="100%" alt="Skill modules. Design: UI/UX design, graphic design, design thinking, visual storytelling, brand communication. Code: HTML5 and semantic markup, CSS3 animation and 3D, JavaScript, HTML game creation, real-time 3D on the web. AI content: AI content design, AI-assisted visuals, social media creatives, campaign graphics, content creation. AI and games: AI game development, game development, learning game design, voice-over and localisation. Toolchain: Three.js, GSAP, Lenis, Canvas, SVG, CSS 3D, Web Audio, PWA, Claude Code, Claude API, ChatGPT.">
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=html,css,js,threejs,git,github,vercel,vscode&theme=dark&perline=8" alt="Tech stack: HTML, CSS, JavaScript, Three.js, Git, GitHub, Vercel, VS Code">
-</p>
-
-<br>
-
-<img src="assets/sections/04-projects.svg" width="100%" alt="04 · Project city — featured builds, tap a card to launch it">
-
-<p align="center">
-  <a href="https://crown-quest-ten.vercel.app"><img src="assets/projects/crown-quest.svg" width="49%" alt="Zippy's Crown Quest — the game's real title screen: Zippy the monkey, Grumble and the crown. Class 8 linear equations as a 25-minute voiced adventure. Live demo."></a>
-  <a href="https://cannon-quest.vercel.app"><img src="assets/projects/cannon-quest.svg" width="49%" alt="Cannon Quest — the game's real title screen with the cannon and the caged x, plus two operation orbs popping out of the card. A 2D algebra game. Live demo."></a>
-  <a href="https://bike-game-gamma.vercel.app"><img src="assets/projects/uttarakhand-riders.svg" width="49%" alt="Uttarakhand Riders — the game's real title screen, with the green superbike riding out of the card. A 3D superbike race from Ramnagar to Ranikhet, built with Three.js. Live demo."></a>
-  <a href="https://profit-and-discount-game.vercel.app"><img src="assets/projects/the-best-deal.svg" width="49%" alt="The Best Deal — the game's real start screen with Amit in the mall, and a stack of books popping out of the card. A voiced profit and discount story game in six Indian languages. Live demo."></a>
-  <a href="https://distance-formula.vercel.app"><img src="assets/projects/distance-formula.svg" width="49%" alt="Distance Formula — the game's real title screen with Swifty the bird. A whole maths lesson as one game. Live demo."></a>
-  <a href="https://powerupp-bots.vercel.app"><img src="assets/projects/power-up-bots.svg" width="49%" alt="Power Up, Bots! — the book's real cover: a little robot and a cheering girl on a neon stage, with two of the game's bots popping out of the card. A 3D maths picture book with a laser game about cutting blocks into equal halves. Live demo."></a>
-  <a href="https://fishrescue.vercel.app"><img src="assets/projects/fish-rescue.svg" width="49%" alt="The Great Fish Rescue — the book's real cover: cartoon fish, a boy and a princess on a desert beach, with two fish swimming out of the card. A 3D storybook with colour-sorting and counting games inside. Live demo."></a>
-  <a href="https://byte-save.vercel.app"><img src="assets/projects/byte-saves-the-day.svg" width="49%" alt="Byte Saves the Day — the book's real cover: Byte the robot carrying a parcel through a futuristic city, with the bunny from its game popping out of the card. A 3D storybook with two games bound into the story. Live demo."></a>
-</p>
-
-<p align="center"><sub>
-⌬ SOURCE DOCK —
-<a href="https://github.com/aniketchauhan-star/crown-quest">crown-quest</a> ·
-<a href="https://github.com/aniketchauhan-star/cannon-quest">cannon-quest</a> ·
-<a href="https://github.com/aniketchauhan-star/bike-game">bike-game</a> ·
-<a href="https://github.com/aniketchauhan-star/profit-and-discount-game">profit-and-discount-game</a> ·
-<a href="https://github.com/aniketchauhan-star/distance-formula">distance-formula</a> ·
-<a href="https://github.com/aniketchauhan-star/powerupp-bots">powerupp-bots</a> ·
-<a href="https://github.com/aniketchauhan-star/fishrescue">fishrescue</a> ·
-<a href="https://github.com/aniketchauhan-star/byte-save">byte-save</a>
-</sub></p>
-
-<br>
-
-<img src="assets/sections/05-arcade.svg" width="100%" alt="05 · Arcade district — 3D storybooks and mini learning games">
-
-<div align="center">
-
-| 3D storybook | What happens inside | Launch |
-|:--|:--|:-:|
-| 🌸 **The Royal Bloom Fest** | Aru and Pari's palace festival, with a heavier-or-lighter weighing game on page five | [▶ Play](https://bloom-fest-tawny.vercel.app)<br>[Code](https://github.com/aniketchauhan-star/bloom-fest-) |
-| 🎉 **Saving the Parade** | Story pages with the PowerUp Bots equal-parts game bound in after page three | [▶ Play](https://saving-the-parade.vercel.app)<br>[Code](https://github.com/aniketchauhan-star/saving-the-parade) |
-| 🏰 **The Palace Turns 25** | Six story clips, then a party page with tappable hotspots: disco ball, Gogo's dance and bubbles | [▶ Play](https://palace-turn-24.vercel.app)<br>[Code](https://github.com/aniketchauhan-star/palace-turn-24) |
-| 📖 **Kabir & Gogo** | A hardcover flipbook with peel-over video pages | [▶ Play](https://kabir-and-gogo.vercel.app)<br>[Code](https://github.com/aniketchauhan-star/kabir-and-gogo) |
-| 👑 **Kabir and the Lost Princess** | A 3D video storybook on the same flipbook engine | [▶ Play](https://the-kabir-and-lost-princess.vercel.app)<br>[Code](https://github.com/aniketchauhan-star/the-kabir-and-lost-princess) |
-| 🎭 **The Fancy Dress Competition** | Heavy & Light and How Many Blocks?, two games inside the story | [Code](https://github.com/aniketchauhan-star/fancy-dress-1-new-) |
-| ⚖️ **Fancy Dress 2 · Balancing Act** | A Unity learning game rebuilt in plain HTML/JS, with four weighing levels | [Code](https://github.com/aniketchauhan-star/fancy-dress-2) |
-
-| Mini learning game | What you do | Launch |
-|:--|:--|:-:|
-| 🪶 **Heavy and Light** | Eight rounds on a working balance scale, from apple vs watermelon to dog vs elephant | [▶ Play](https://heavy-and-light-game.vercel.app)<br>[Code](https://github.com/aniketchauhan-star/heavy-and-light-game-) |
-| 📍 **Co-Ordinate Geometry** | Play air traffic controller: fly aircraft across an ocean chart, then name the axes, the origin, (x, y) and the four quadrants | [▶ Play](https://co-ordinate-geometry.vercel.app)<br>[Code](https://github.com/aniketchauhan-star/Co-Ordinate-Geometry) |
-
-</div>
-
-<br>
-
-<img src="assets/sections/06-telemetry.svg" width="100%" alt="06 · Telemetry — live signal from my GitHub">
-
-<p align="center">
-  <img src="https://streak-stats.demolab.com?user=aniketchauhan-star&background=0B0B2A&border=00F0FF&stroke=2A2F6A&ring=FF2BD6&fire=FF2BD6&currStreakNum=FFFFFF&sideNums=00F0FF&currStreakLabel=FF2BD6&sideLabels=9EF7FF&dates=8FA3C7&hide_border=true&border_radius=14" height="175" alt="GitHub contribution streak">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=aniketchauhan-star&layout=compact&langs_count=8&bg_color=0B0B2A&title_color=00F0FF&text_color=C9D6FF&hide_border=true&border_radius=14&custom_title=LANGUAGE%20CORE" height="175" alt="Most used languages">
-</p>
-
-<p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=aniketchauhan-star&bg_color=0B0B2A&color=9EF7FF&line=FF2BD6&point=FFFFFF&area=true&area_color=8A5CFF&title_color=00F0FF&hide_border=true&radius=14&custom_title=CONTRIBUTION%20SIGNAL" width="100%" alt="Contribution activity graph">
-</p>
-
-<br>
-
-<img src="assets/sections/07-comms.svg" width="100%" alt="07 · Comms link — open a channel">
-
-<div align="center">
-
-### HAVE AN IDEA? &nbsp;LET'S CREATE SOMETHING UNEXPECTED.
-
-<a href="https://www.linkedin.com/in/aniket-chauhan-531b57239"><img src="assets/buttons/linkedin.svg" height="60" alt="LinkedIn — let's connect"></a>
-<a href="https://portfolio-aniket-five.vercel.app"><img src="assets/buttons/portfolio.svg" height="60" alt="Portfolio — see my 3D work"></a>
-<a href="mailto:aniketchauhanac2005@gmail.com"><img src="assets/buttons/email.svg" height="60" alt="Email — say hello"></a>
-
-<br><br>
-
-<img src="assets/footer.svg" width="100%" alt="End of transmission — a neon skyway at night with hover cars and light trails. Designed × developed with curiosity.">
-
-</div>
+[Portfolio](https://portfolio-aniket-five.vercel.app) · [LinkedIn](https://www.linkedin.com/in/aniket-chauhan-531b57239) · [Email](mailto:aniketchauhanac2005@gmail.com)

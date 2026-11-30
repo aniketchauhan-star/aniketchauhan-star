@@ -1,22 +1,16 @@
 # Profile visuals: source
 
-Every animated SVG in `assets/` is generated from these Python files, so you edit text here and rebuild instead of hand-editing the SVGs.
+The profile is mostly plain markdown. Only two kinds of image are generated here:
+
+- `assets/header-light.svg` and `assets/header-dark.svg`: the header with name, intro line and four project screens. The README shows the right one for the viewer's GitHub theme.
+- `assets/work/*.webp`: the project thumbnails in the "Selected work" grid, with rounded corners.
 
 ```bash
-pip install fonttools brotli
-python assets/source/build_all.py   # rewrites the SVGs in assets/
+pip install fonttools brotli pillow
+python assets/source/build.py
 ```
 
-| File | What it draws |
-| --- | --- |
-| `hero.py` | The neon skyline banner: name, headline, hover cars, maglev, neon minar, lotus dome |
-| `parts.py` | Typing strip, section headers, identity terminal, career map, skill matrix, project cards (`CARDS`), contact buttons, footer |
-| `lib.py` | Shared helpers: palette, text measuring, embedded fonts, hover-car and train shapes |
+- **Change the header text or screens:** edit `HEADER` in `build.py`.
+- **Add a project thumbnail:** put an 800×400 `<name>-banner.webp` in `art/`, add `<name>` to `PROJECTS`, rebuild, then add a cell to the "Selected work" table in the main `README.md`.
 
-- **Change your headline:** edit `role` in `hero.py`.
-- **Card art:** each card's banner and pop-out sprites are WebP files in `art/` (real title screens and sprites from the games). They are embedded into the card SVG, because GitHub's image sandbox can't load external files.
-- **Add a project card:** append an entry to `CARDS` in `parts.py`, then add a matching `<img>` to the main `README.md`.
-
-The build checks every word against its font and stops with an error if a character is missing, so nothing ever renders in a fallback font.
-
-**Fonts.** The fonts are renamed subsets of Orbitron, Share Tech Mono and Rajdhani, used under the SIL Open Font License 1.1. The licence texts are in `fonts/`.
+**Font.** The header uses Inter, embedded as a subset under the SIL Open Font License 1.1 (licence text in `fonts/OFL-Inter.txt`). The build stops with an error if a character is missing from the font, or if the header text grows wide enough to run into the screens.
